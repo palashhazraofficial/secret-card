@@ -1,0 +1,26 @@
+{
+  "name": "secret-card",
+  "version": "2.0.0",
+  "description": "a private messaging application",
+  "homepage": "https://github.com/palashhazraofficial/secret-card#readme",
+  "bugs": {
+    "url": "https://github.com/palashhazraofficial/secret-card/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/palashhazraofficial/secret-card.git"
+  },
+  "license": "ISC",
+  "author": "Palash Hazra",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {}
+}

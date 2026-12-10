@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/home-page/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Secret Card | Message Privately, Message Securely</title>
+</head>
+<body>
+
+    <div class="splash-screen">
+        <h1 class="app-name" id="appName">Secret Card</h1>
+    </div>
+
+    <div class="page-container">
+        <div class="create-account-container">
+            <div class="application-name">Secrect Card</div>
+            <div class="app-tag1">Message Privately,</div>
+            <div class="app-tag2">Message Securely</div>
+            <a href="/create-account"><button class="create-account-btn"><i class="fa-solid fa-plus" style="margin-right: 5px;"></i>Create Your Account</button></a>
+            <div class="login-btn-container">
+                <a href="/login"><button class="login-btn"><i class="fa-solid fa-arrow-right-to-bracket" style="margin-right: 5px;"></i>Log in</button></a>  
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const appName = document.getElementById("appName");
+        const name = appName.textContent;
+        appName.innerHTML = [...name].map((letter, index) => {
+
+            const delay = index * 0.05;
+
+            if (letter === " ") {
+                return `<span style="width: 0.3em"></span>`;
+            }
+
+            return `
+                <span style="animation-delay: ${delay}s">
+                    ${letter}
+                </span>
+            `;
+
+        }).join("");
+
+    </script>
+
+</body>
+</html>
