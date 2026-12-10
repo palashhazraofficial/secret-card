@@ -14,15 +14,21 @@
     </div>
 
     <div class="page-container">
-        <div class="create-account-container">
-            <div class="application-name">Secrect Card</div>
-            <div class="app-tag1">Message Privately,</div>
-            <div class="app-tag2">Message Securely</div>
-            <a href="/create-account"><button class="create-account-btn"><i class="fa-solid fa-plus" style="margin-right: 5px;"></i>Create Your Account</button></a>
-            <div class="login-btn-container">
-                <a href="/login"><button class="login-btn"><i class="fa-solid fa-arrow-right-to-bracket" style="margin-right: 5px;"></i>Log in</button></a>  
-            </div>
+
+        <div class="header">Secret Card</div>
+
+        <div class="login-container">
+            <form class="form-container" action="/login" method="POST">
+                <input type="text" name="userId" placeholder="User Id" class="inputbox">
+                <input type="password" name="userPassword" placeholder="Password" class="inputbox">
+                <input type="submit" value="Log in" class="form-btn">
+            </form>
         </div>
+
+        <div class="footer">
+            <button class="create-account-btn">Create new account</button>
+        </div>
+
     </div>
 
     <script>
