@@ -1,0 +1,21 @@
+{
+  "short_name": "Secret Card",
+  "name": "Secret Card",
+  "icons": [
+    {
+      "src": "./resources/favicon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./resources/favicon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#000000",
+  "theme_color": "#ffffff",
+  "display": "standalone",
+  "orientation": "portrait"
+}
