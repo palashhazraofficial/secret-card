@@ -7,8 +7,12 @@ app.set('views', 'views');
 
 app.use(express.static(path.join(__dirname, "public")));
 
+app.get('/create-account', (req, res) => {
+    return res.render('create-account-page/create-account')
+})
+
 app.get('/', (req, res) => {
-    res.render('home-page/home');
+    return res.render('home-page/home');
 })
 
 const PORT = 3000;
