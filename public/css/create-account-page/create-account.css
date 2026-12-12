@@ -29,10 +29,10 @@ body {
     flex-direction: column;
 }
 
-.header {
+.header1, .header2 {
     width: 40%;
-    margin: 10px;
-    padding: 10px;
+    margin: 5px;
+    padding: 5px;
     color: white;
     font-size: 20px;
 }
@@ -113,6 +113,16 @@ body {
     width: 40%;
     font-size: 14px;
     color: white;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+#userIdStatus {
+    width: 40%;
+    font-size: 14px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -121,11 +131,11 @@ body {
 
 @media (max-width: 400px) {
 
-    .inputbox, #upload-picture, .form-btn, #login-tag  {
+    .inputbox, #upload-picture, .form-btn, #login-tag, #userIdStatus, .header2  {
         width: 80%;
     }
 
-    .header {
+    .header1 {
         position: fixed;
         top: 0;
         left: 0;

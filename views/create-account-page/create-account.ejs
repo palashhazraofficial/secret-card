@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/resources/app-logo.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.min.css" integrity="sha512-6/+HUJuCrUvBnvz1/099uvZ8kFmzGn1EPDfXBX9W2sNukWwduYJ2VkteUX/DARp8mtr845p97CxyVLpok8axRg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="/create-account-page/create-account.css">
+    <link rel="stylesheet" href="/css/create-account-page/create-account.css">
+    <link rel="stylesheet" href="/css/sweetalert-notifications/sweetalert-notifications.css">
     <title>Create New Account</title>
 </head>
 <body>
@@ -14,24 +16,39 @@
 
         <div class="create-account-container">
 
-            <div class="header"><a href="/" style="color: white;"><i class="fa-solid fa-arrow-left-long" style="margin-right: 20px;"></i></a>Create new account</div>
+            <div class="header1"><a href="/" style="color: white;"><i class="fa-solid fa-arrow-left-long" style="margin-right: 20px;"></i></a>Create new account</div>
 
-            <form action="/create-account" method="POST" class="form-container">
+            <div class="header2">Step 1/2</div>
+
+            <form action="/create-account" method="POST" class="form-container" enctype="multipart/form-data">
+
                 <input type="text" name="userName" placeholder="Your Full Name" class="inputbox" required>
-                <input type="text" name="userId" placeholder="User Id" class="inputbox" required>
+
+                <input type="text" name="userId" placeholder="User Id" class="inputbox" id="userId" required>
+                <div id="userIdStatus"></div>
+
                 <input type="password" name="userPassword" placeholder="Password" class="inputbox" required>
+
                 <input type="password" name="reEnterPassword" placeholder="Re-enter password" class="inputbox" required>
-                <div id="upload-picture">
-                    <div style="margin-right: 10px;">Upload your profile picture</div> <input type="file" accept="image/*" id="file-selector">
-                </div>
-                <input type="submit" value="Create account" class="form-btn">
+
+                <input type="submit" value="Next Step" class="form-btn">
+
             </form>
 
-            <div id="login-tag">Already have an account? Then<a href="/login" style="margin-left: 5px; color: white;">Log in<i class="fa-solid fa-arrow-right-long" style="margin-left: 5px;"></i></a> </div>
+            <div id="login-tag">Already have an account? Please<a href="/login" style="margin-left: 5px; color: white;">Log in<i class="fa-solid fa-arrow-right-long" style="margin-left: 5px;"></i></a> </div>
 
         </div>
 
+        <div id="app-notifications"
+            data-success="<%= success_msg || '' %>"
+            data-error="<%= error_msg || '' %>">
+        </div>
+
     </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.min.js" integrity="sha512-wQWO9n3OD4sHti55Bq8onICVMIXPWCsC9Zu6bW9Me74x7hZxlh/4Gcj0XjtxXR55gttWQ44Koq8yMQ2/TqNstg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/js/sweetalert-notifications/sweetalert-notifications.js"></script>
+    <script src="/js/create-account-page/userId_validation.js"></script>
 
 </body>
 </html>
