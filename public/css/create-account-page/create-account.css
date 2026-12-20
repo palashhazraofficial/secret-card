@@ -18,6 +18,7 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    
 }
 
 .create-account-container {
@@ -29,7 +30,7 @@ body {
     flex-direction: column;
 }
 
-.header1, .header2 {
+.header {
     width: 40%;
     margin: 5px;
     padding: 5px;
@@ -135,8 +136,9 @@ body {
         width: 80%;
     }
 
-    .header1 {
+    .header {
         position: fixed;
+        margin-top: 10px;
         top: 0;
         left: 0;
         width: 100%;

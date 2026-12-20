@@ -19,7 +19,7 @@ if (notificationElement) {
 
     if (successMsg && successMsg.length > 0) {
         AppAlert.fire({
-            title: 'Success!',
+            title: 'Done!',
             text: successMsg,
             icon: 'success',
 

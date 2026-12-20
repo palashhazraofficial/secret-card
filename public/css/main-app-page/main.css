@@ -1,0 +1,231 @@
+* {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    background-color: black;
+    margin: 0;
+}
+
+.page-container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    
+}
+
+.header {
+    height: 10vh;
+    width: 100%;
+    padding: 0 18px;
+    background-color: #000000;
+    border-bottom: 1px solid #262626;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.profile-picture {
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Desktop Screen */
+
+@media (min-width: 400px) {
+
+    #app-name {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    #phone-notifications {
+        height: 0px;
+        width: 0px;
+        display: none !important;
+    }
+
+    .container-1 {
+        height: 90vh;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        background-color: #000000;
+    }
+
+    .desktop-side-bar {
+        height: 100%;
+        width: 60px;
+        flex-shrink: 0;
+        padding: 12px 6px;
+        border-right: 1px solid #262626; 
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-weight: 300;
+        overflow: hidden;
+        transition: width 0.25s ease;
+        box-sizing: border-box;
+        z-index: 100;
+    }
+
+    .desktop-side-bar:hover {
+        width: 240px;
+    }
+
+    .desktop-side-bar a {
+        text-decoration: none;
+        color: white;
+        display: block;
+    }
+
+    .side-bar-options {
+        height: 48px;
+        width: 100%;
+        color: white;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+    }
+
+    .side-bar-options:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .side-bar-options:hover .icons {
+        transform: scale(1.05); 
+    }
+
+    .desk-icons {
+        height: 100%;
+        min-width: 48px; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        transition: transform 0.2s ease;
+    }
+
+    .names {
+        height: 100%;
+        padding-left: 8px;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .desktop-side-bar:hover .names {
+        opacity: 1;
+    }
+
+    .main-screen {
+        height: 100%;
+        flex-grow: 1;
+    }
+
+}
+
+@media (min-width: 400px) {
+    .container-2, .ph-icons {
+        height: 0px;
+        width: 0px;
+        display: none !important;
+    }
+}
+
+/* Mobile Screen */
+
+@media (max-width: 400px) {
+
+    #app-name {
+        height: 100%;
+        width: 80%;
+        display: flex;
+        flex-direction: row;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    #phone-notifications {
+        height: 100%;
+        width: 20%;
+        display: flex;
+        flex-direction: row;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .page-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container-1 {
+        height: 80vh;
+        width: 100%;
+    }
+
+    .container-2 {
+        height: 10vh;
+        width: 100%;
+        border-top: 1px solid #262626;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-evenly;
+    }
+
+    .ph-icons {
+        height: fit-content;
+        width: 40px;
+        padding: 5px;
+        border: 1px solid none;
+        border-radius: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+}
+
+@media (max-width: 400px) {
+
+    .desktop-side-bar, .side-bar-options, .desk-icons, .names {
+        height: 0px;
+        width: 0px;
+        display: none !important;
+    }
+
+}

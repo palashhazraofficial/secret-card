@@ -8,7 +8,15 @@ const flash = require('connect-flash');
 const MongoDBStore = require('connect-mongodb-session')(session);
 require("dotenv").config()
 
+// Create Account / Homes
+const check_password = require('./modules/create-account/check_password.js');
 const fetch_userprofiles_data = require('./modules/create-account/fetch_userprofiles_data.js');
+const check_userId_avability = require('./modules/create-account/check_userId_avability.js');
+const upload_pictures = require('./modules/uploadPictures/upload_pictures.js');
+const save_userdetails_to_create_account = require('./modules/create-account/save_userdetails_to_create_account.js');
+
+// Main-app-page
+const fetchUserData = require('./modules/main-app-page/fetchUserData.js');
 
 const app = express();
 
@@ -46,31 +54,254 @@ app.use((req, res, next) => {
     next();
 })
 
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => { 
-        cb(null, "uploads/");
-    },
-    filename: (req, file, cb) => {
-        cb(null, Date.now() + "-" + file.originalname);
-    }
-})
-
+const storage = multer.memoryStorage();
+const limits = {fileSize: 5 * 1024 * 1024 };
 const fileFilter = (req, file, cb) => {
     if (["image/jpeg", "image/png", "image/jpg"].includes(file.mimetype)) {
         cb(null, true);
     } else {
         cb(null, false);
     }
-}
+};
 
 const multerOptions = {
     storage,
+    limits,
     fileFilter
 };
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(multer(multerOptions).single('photo'));
+
+// ---------------------------------- Profile --------------------------------------------------
+
+app.get('/profile', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn) {
+            const userId = req.session.userId;
+            const userdata = await fetchUserData(userId);
+            return res.render('main-app-page/profile', {userdata, activePage: "Profile"});
+        } else {
+            return res.redirect('/');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+
+})
+
+// ---------------------------------- Search --------------------------------------------------
+
+app.get('/search', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn) {
+            const userId = req.session.userId;
+            const userdata = await fetchUserData(userId);
+            return res.render('main-app-page/search', {userdata, activePage: "Search"});
+        } else {
+            return res.redirect('/');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+
+})
+
+// ---------------------------------- Contacts --------------------------------------------------
+
+app.get('/contacts', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn) {
+            const userId = req.session.userId;
+            const userdata = await fetchUserData(userId);
+            return res.render('main-app-page/contacts', {userdata, activePage: "Contacts"});
+        } else {
+            return res.redirect('/');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+
+})
+
+// ---------------------------------- Notifications --------------------------------------------------
+
+app.get('/notifications', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn) {
+            const userId = req.session.userId;
+            const userdata = await fetchUserData(userId);
+            return res.render('main-app-page/notifications', {userdata, activePage: "Notifications"});
+        } else {
+            return res.redirect('/');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+
+})
+
+// ---------------------------------- Cards --------------------------------------------------
+
+app.get('/cards', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn) {
+            const userId = req.session.userId;
+            const userdata = await fetchUserData(userId);
+            return res.render('main-app-page/cards', {userdata, activePage: "Cards"});
+        } else {
+            return res.redirect('/');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+
+})
+
+// ---------------------------------- Create Account ------------------------------------------
+
+app.post('/create-account', async (req, res) => {
+
+    if (req.body.userName.trim() && req.body.userId.trim() && req.body.userPassword.trim() && req.body.reEnterPassword.trim()) {
+
+        try {
+
+            const userPassword = req.body.userPassword.trim();
+            const reEnterPassword = req.body.reEnterPassword.trim();
+            const check_password_results = await check_password(userPassword, reEnterPassword);
+
+            if (check_password_results.status) {
+
+                const userName = req.body.userName.trim();
+                const userId = req.body.userId.trim();
+                const check_userId_avability_results = await check_userId_avability(userName, userId);
+
+                if (!check_userId_avability_results.status) {
+
+                    req.flash('error_msg', check_userId_avability_results.message);
+                    req.session.save((err) => {
+                        if (err) {
+                            console.log("Error occurred while saving session: ", err);
+                        }
+                        return res.redirect('/create-account');
+                    })
+
+                } else {
+
+                    let url;
+                    let publicId;
+                    if (!req.file?.buffer) {
+                        const upload_picture_results = await upload_pictures();
+                        url = upload_picture_results.url;
+                        publicId = upload_picture_results.publicId;
+                    } else {
+                        const upload_picture_results = await upload_pictures(req.file.buffer);
+                        url = upload_picture_results.url;
+                        publicId = upload_picture_results.publicId;
+                    }
+
+                    const hashedUserPassword = check_password_results.userHashedPassword;
+                    await save_userdetails_to_create_account(userName, userId, hashedUserPassword, url, publicId);
+                    req.session.userName = userName;
+                    req.session.userId = userId;
+                    req.session.isLoggedIn = true;
+
+                    req.flash('success_msg', "Welcome to Secret Card");
+                    req.session.save((err) => {
+                        if (err) {
+                            console.log("Error occurred while saving session: ", err);
+                        }
+                        return res.redirect('/cards');
+                    })
+
+                }
+
+            } else {
+
+                req.flash('error_msg', check_password_results.message);
+                req.session.save((err) => {
+                    if (err) {
+                        console.log("Error occurred while saving session: ", err);
+                    }
+                    return res.redirect('/create-account');
+                })
+
+            }
+
+
+        } catch (err) {
+
+            console.log("Internal Error Occured: ", err);
+            req.flash('error_msg', "Sorry! An internal error occured!");
+            req.session.save((err) => {
+                if (err) {
+                    console.log("Error occurred while saving session: ", err);
+                }
+                return res.redirect('/create-account');
+            })
+
+        }
+
+
+    } else {
+
+        req.flash('error_msg', "Please fill all the details!");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+            return res.redirect('/create-account');
+        })
+
+    }
+
+})
 
 app.get('/create-account/api/fetchUserId', async (req, res) => {
 
@@ -83,43 +314,29 @@ app.get('/create-account/api/fetchUserId', async (req, res) => {
 
 })
 
-app.post('/create-account', (req, res) => {
-
-    const userName = req.body.userName;
-    const userId = req.body.userId;
-    const userPassword = req.body.userPassword;
-    const reEnterPassword = req.body.reEnterPassword;
-
-    if (userPassword === reEnterPassword) {
-        req.flash('success_msg', "Password Matched!");
-        req.session.save((err) => {
-            if (err) {
-                console.log("Error occurred while saving session: ", err);
-            }
-            return res.redirect('/create-account');
-        })
-    }
-
-    
-    if (userPassword !== reEnterPassword) {
-        req.flash('error_msg', "Password Not Matched!");
-        req.session.save((err) => {
-            if (err) {
-                console.log("Error occurred while saving session: ", err);
-            }
-            return res.redirect('/create-account');
-        })
-    }
-})
-
-
 app.get('/create-account', (req, res) => {
-    return res.render('create-account-page/create-account');
+
+    if (!req.session.isLoggedIn) {
+        return res.render('create-account-page/create-account');
+    } else {
+        return res.redirect('/cards'); 
+    }
+
 })
+
+// ----------------------------------- Home Page ---------------------------------------------
 
 app.get('/', (req, res) => {
-    return res.render('home-page/home');
+
+    if (!req.session.isLoggedIn) {
+        return res.render('home-page/home');
+    } else {
+        return res.redirect('/cards');
+    }
+
 })
+
+// --------------------------------------------------------------------------------------------
 
 const PORT = 3000;
 mongoose.connect(MONGODB_URL).then(() => {

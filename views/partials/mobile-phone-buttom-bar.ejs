@@ -1,0 +1,47 @@
+<div class="container-2">
+
+    <a href="/cards">
+        <div 
+        class="ph-icons"
+        <% if (activePage) { %>
+            style="<%= activePage === 'Cards' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+        <% } %>
+        >
+            <i class="fa-regular fa-envelope"></i>
+        </div>
+    </a>
+
+    <a href="/contacts">
+        <div 
+        class="ph-icons"
+        <% if (activePage) { %>
+            style="<%= activePage === 'Contacts' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+        <% } %>
+        >
+            <i class="fa-solid fa-users"></i>
+        </div>
+    </a>
+
+    <a href="/search">
+        <div 
+        class="ph-icons"
+        <% if (activePage) { %>
+            style="<%= activePage === 'Search' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+        <% } %>
+        >
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </a>
+
+    <a href="/profile">
+        <div 
+        class="ph-icons"
+        <% if (activePage) { %>
+            style="<%= activePage === 'Profile' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+        <% } %>
+        >
+            <img src="<%= userdata.PP_SecureURL %>" alt="Profile-Picture" class="profile-picture">
+        </div>
+    </a>
+
+</div>

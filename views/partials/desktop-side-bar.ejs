@@ -1,0 +1,63 @@
+<div class="desktop-side-bar">
+
+    <a href="/cards">
+        <div 
+            class="side-bar-options" 
+            <% if (activePage) { %>
+                style="<%= activePage === 'Cards' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+            <% } %>
+        >
+            <div class="desk-icons"><i class="fa-regular fa-envelope"></i></div>
+            <div class="names">Cards</div>
+        </div>
+    </a>
+
+    <a href="/notifications">
+        <div 
+            class="side-bar-options" 
+            <% if (activePage) { %>
+                style="<%= activePage === 'Notifications' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+            <% } %>
+        >
+            <div class="desk-icons"><i class="fa-regular fa-circle-user"></i></div>
+            <div class="names">Notifications</div>
+        </div>
+    </a>
+
+    <a href="/contacts">
+        <div 
+            class="side-bar-options" 
+            <% if (activePage) { %>
+                style="<%= activePage === 'Contacts' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+            <% } %>
+        >
+            <div class="desk-icons"><i class="fa-solid fa-users"></i></div>
+            <div class="names">Contacts</div>
+        </div>
+    </a>
+
+    <a href="/search">
+        <div 
+            class="side-bar-options" 
+            <% if (activePage) { %>
+                style="<%= activePage === 'Search' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+            <% } %>
+        >
+            <div class="desk-icons"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="names">Search</div>
+        </div>
+    </a>
+
+    <a href="/profile">
+        <div 
+            class="side-bar-options" 
+            <% if (activePage) { %>
+                style="<%= activePage === 'Profile' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
+            <% } %>
+        >
+            <div class="desk-icons"><img src="<%= userdata.PP_SecureURL %>" alt="Profile-Picture" class="profile-picture"></div>
+            <div class="names">Profile</div>
+        </div>
+    </a>
+
+</div> 

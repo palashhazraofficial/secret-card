@@ -22,8 +22,7 @@ async function checkUserIdAvability_AndValidType() {
     
     const userIdInputBox = document.getElementById("userId");
     const userIdStatus = document.getElementById("userIdStatus");
-    // const userId = await fetchUserId(); 
-    const userId = [{userId: 'palashhazraofficial'}, {userId: 'joyhazra'}];
+    const userId = await fetchUserId(); 
 
     const letters = [
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
@@ -46,7 +45,7 @@ async function checkUserIdAvability_AndValidType() {
 
                 if (!isLetterInclude) {
 
-                    userIdStatus.innerHTML = '<div style="color: red; height: 100%; width: 100%;">Special characters (@, #, $, % etc), capital letter (A, B, C, D etc) and white spacing is not allowed!</div>';
+                    userIdStatus.innerHTML = '<div style="color: red; height: 100%; width: 100%;">Special characters (@, #, $, % etc), capital letter (A, B, C, D etc) and white spacing are not allowed!</div>';
                     return;
 
                 } else if (isLetterInclude) {
