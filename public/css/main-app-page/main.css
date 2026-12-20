@@ -160,6 +160,12 @@ body {
 
 @media (max-width: 400px) {
 
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
     #app-name {
         height: 100%;
         width: 80%;
@@ -196,6 +202,9 @@ body {
     }
 
     .container-2 {
+        position: fixed;
+        bottom: 0;
+        left: 0;
         height: 10vh;
         width: 100%;
         border-top: 1px solid #262626;
