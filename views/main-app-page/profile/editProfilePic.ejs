@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/resources/app-logo.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.min.css" integrity="sha512-6/+HUJuCrUvBnvz1/099uvZ8kFmzGn1EPDfXBX9W2sNukWwduYJ2VkteUX/DARp8mtr845p97CxyVLpok8axRg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/css/loader/loader.css">
+    <link rel="stylesheet" href="/css/main-app-page/profile/editProfilePic.css">
+    <link rel="stylesheet" href="/css/sweetalert-notifications/sweetalert-notifications.css">
+    <title>Edit Profile Picture</title>
+</head>
+<body>
+
+    <div class="page-container">
+
+        <div class="form-container">
+
+            <form action="/profile/editpic/<%= userdata.userId %>" method="POST" class="form-container" enctype="multipart/form-data">
+                
+                <div class="crossback"><a href="/profile"><i class="fa-solid fa-xmark"></i></a></div>
+
+                <div class="profilePictureContainer">
+                    <img src="<%= userdata.PP_SecureURL %>" alt="myProfile" class="myPicture">
+                </div>
+
+                <div id="upload-picture">
+                    <div style="margin-right: 10px;">Update your profile picture</div> <input type="file" accept=".jpeg, .png, .jpg" id="file-selector" name="photo" required="true">
+                </div>
+
+                <input type="submit" value="Update Picture" class="form-btn">
+
+            </form>
+        </div>
+
+        <div id="app-notifications"
+            data-success="<%= success_msg || '' %>"
+            data-error="<%= error_msg || '' %>">
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.min.js" integrity="sha512-wQWO9n3OD4sHti55Bq8onICVMIXPWCsC9Zu6bW9Me74x7hZxlh/4Gcj0XjtxXR55gttWQ44Koq8yMQ2/TqNstg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/js/sweetalert-notifications/sweetalert-notifications.js"></script>
+    <script src="/js/loader/loader.js"></script>
+</body>
+</html>

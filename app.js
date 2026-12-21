@@ -83,7 +83,7 @@ app.get('/profile', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            return res.render('main-app-page/profile', {userdata, activePage: "Profile"});
+            return res.render('main-app-page/profile/profile', {userdata, activePage: "Profile"});
         } else {
             return res.redirect('/');
         }
@@ -98,6 +98,31 @@ app.get('/profile', async (req, res) => {
         })
     }
 
+})
+
+app.get('/profile/editpic/:userId', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.userId) {
+            const userId = req.session.userId;
+            const userdata = await fetchUserData(userId)
+            return res.render('main-app-page/profile/editProfilePic', {userdata});
+        } else {
+            return res.redirect('/profile');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+            return res.redirect('/profile');
+        })
+    }
+    
 })
 
 // ---------------------------------- Search --------------------------------------------------
