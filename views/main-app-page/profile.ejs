@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="/css/main-app-page/main.css">
     <link rel="stylesheet" href="/css/loader/loader.css">
+    <link rel="stylesheet" href="/css/main-app-page/profile.css">
     <link rel="stylesheet" href="/css/sweetalert-notifications/sweetalert-notifications.css">
     <title>Profile</title>
 </head>
@@ -24,6 +25,18 @@
             <%- include('../partials/desktop-side-bar') %>
 
             <div class="main-screen">
+                
+                <div class="myProfile">
+                    <div class="myPictureContainer">
+                        <img src="<%= userdata.PP_SecureURL %>" alt="myProfile" class="myPicture">
+                        <button class="editPicBtn"><a href=""><i class="fa-solid fa-pen"></i></a></button>
+                    </div>
+                    <div class="myNameAndId">
+                        <div class="myName"><%= userdata.userName %></div>
+                        <div class="myId">@<%= userdata.userId %></div>
+                    </div>
+
+                </div>
 
             </div>
 
