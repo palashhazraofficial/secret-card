@@ -130,9 +130,43 @@ body {
     flex-direction: row;
 }
 
+#passwordVisibilityToggleContainer1, #passwordVisibilityToggleContainer2 {
+    font-size: 14px;
+    height: 40px;
+    width: 40%;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid grey;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: row;
+}
+
+#passwordInputBox1, #passwordInputBox2 {
+    height: 100%;
+    width: 100%;
+    font-size: 14px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background-color: black;
+}
+
+#passwordVisibilityToggleBtn1, #passwordVisibilityToggleBtn2 {
+    height: fit-content;
+    width: fit-content;
+    background-color: black;
+    color: gray;
+    border: none;
+    cursor: pointer;
+}
+
 @media (max-width: 400px) {
 
-    .inputbox, #upload-picture, .form-btn, #login-tag, #userIdStatus, .header2  {
+    .inputbox, #upload-picture, .form-btn, #login-tag, #userIdStatus, .header2, #passwordVisibilityToggleContainer1, #passwordVisibilityToggleContainer2 {
         width: 80%;
     }
 
