@@ -220,6 +220,7 @@ body {
         align-items: center;
         flex-direction: row;
         justify-content: space-evenly;
+        background-color: #000000;
     }
 
     .ph-icons {
