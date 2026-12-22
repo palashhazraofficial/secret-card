@@ -12,11 +12,14 @@ require("dotenv").config()
 const check_password = require('./modules/create-account/check_password.js');
 const fetch_userprofiles_data = require('./modules/create-account/fetch_userprofiles_data.js');
 const check_userId_avability = require('./modules/create-account/check_userId_avability.js');
-const upload_pictures = require('./modules/uploadPictures/upload_pictures.js');
+const upload_pictures = require('./modules/cloudinary/upload_pictures.js');
 const save_userdetails_to_create_account = require('./modules/create-account/save_userdetails_to_create_account.js');
 
 // Main-app-page
 const fetchUserData = require('./modules/main-app-page/fetchUserData.js');
+
+// Profile
+const updateProfilePicture = require('./modules/main-app-page/profile/updateProfilePicture.js');
 
 const app = express();
 
@@ -95,6 +98,52 @@ app.get('/profile', async (req, res) => {
             if (err) {
                 console.log("Error occurred while saving session: ", err);
             }
+        })
+    }
+
+})
+
+app.post('/profile/editpic/:userId', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.userId) {
+
+            let url;
+            let publicId;
+            if (!req.file?.buffer) {
+                const upload_picture_results = await upload_pictures();
+                url = upload_picture_results.url;
+                publicId = upload_picture_results.publicId;
+            } else {
+                const upload_picture_results = await upload_pictures(req.file.buffer);
+                url = upload_picture_results.url;
+                publicId = upload_picture_results.publicId;
+            }
+            const userId = req.session.userId;
+            await updateProfilePicture(userId, url, publicId);
+
+            req.flash('success_msg', "Profile Picture Updated!");
+            req.session.save((err) => {
+                if (err) {
+                    console.log("Error occurred while saving session: ", err);
+                }
+                return res.redirect('/profile');
+            })
+
+        
+        } else {
+            return res.redirect('/profile');
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+            return res.redirect('/profile');
         })
     }
 
