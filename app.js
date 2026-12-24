@@ -26,6 +26,9 @@ const searchQueries = require('./modules/main-app-page/search/searchQueries.js')
 const sendRequest = require('./modules/main-app-page/search/sendRequest.js');
 const myRequests = require('./modules/main-app-page/search/myRequests.js');
 
+// Notifications
+const myNotifications = require('./modules/main-app-page/notifications/myNotifications.js');
+
 const app = express();
 
 app.set('trust proxy', 1);
@@ -290,7 +293,8 @@ app.get('/notifications', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            return res.render('main-app-page/notifications', {userdata, activePage: "Notifications"});
+            const myNotificationsData = await myNotifications(userId);
+            return res.render('main-app-page/notifications', {userdata, myNotificationsData, activePage: "Notifications"});
         } else {
             return res.redirect('/');
         }

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.min.css" integrity="sha512-6/+HUJuCrUvBnvz1/099uvZ8kFmzGn1EPDfXBX9W2sNukWwduYJ2VkteUX/DARp8mtr845p97CxyVLpok8axRg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="/css/main-app-page/main.css">
+    <link rel="stylesheet" href="/css/main-app-page/notifications.css">
     <link rel="stylesheet" href="/css/loader/loader.css">
     <link rel="stylesheet" href="/css/sweetalert-notifications/sweetalert-notifications.css">
     <title>Notifications</title>
@@ -23,7 +24,29 @@
 
             <%- include('../partials/desktop-side-bar') %>
 
-            <div class="main-screen"></div>
+            <div class="main-screen">
+
+                <div class="page-head">Notifications</div>
+
+                    <div class="NotificationContainer">
+
+                        <% myNotificationsData.forEach(user => { %>
+                            <div class="Notifications">
+                                <div class="ProfilePictureContainer">
+                                    <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
+                                </div>
+
+                                <div class="ProfileData">
+                                    <div class="ProfileName"><%= user.senderName %></div>
+                                    <div class="ProfileId"><%= user.senderUserId %></div>
+                                </div>
+                            </div>
+                        <% }) %>
+
+                    </div>
+
+                </div>
+            </div>
 
         </div>
 
