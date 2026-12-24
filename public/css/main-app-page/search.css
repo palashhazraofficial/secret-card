@@ -1,0 +1,110 @@
+.main-screen {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.search-container {
+    height: fit-content;
+    width: 50%;
+    margin:10px;
+    padding: 10px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-evenly;
+    z-index: 1000;
+}
+
+.inputbox {
+    font-size: 14px;
+    height: 40px;
+    width: 95%;
+    border: 1px solid grey;
+    color: white;
+    background-color: black;
+    border-radius: 9px;
+}
+
+/* Profiles */
+
+.ProfileContainer{
+    height: fit-content;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 10px;
+    padding: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1;
+}
+
+.Profiles {
+    height: fit-content;
+    width: 40%;
+    margin: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ProfilePictureContainer {
+    height: fit-content;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ProfilePicture {
+    height: 90px;
+    width: 90px;
+    border-radius: 50%;
+}
+
+.ProfileData {
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.ProfileName {
+    font-size: 18px;
+    color: white;
+}
+
+.ProfileId {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.47);
+}
+
+.requestToContactBtn {
+    font-size: 12px;
+    margin: 5px;
+    padding: 5px;
+    border: none;
+    color: white;
+    border-radius: 18px;
+    background-color: #093D90;
+    cursor: pointer;
+}
+
+@media (max-width: 400px) {
+
+    .search-container {
+        width: 80%;
+    }
+
+    .Profiles {
+        width: 99%;
+    }
+
+}

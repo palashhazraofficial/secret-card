@@ -21,6 +21,11 @@ const fetchUserData = require('./modules/main-app-page/fetchUserData.js');
 // Profile
 const updateProfilePicture = require('./modules/main-app-page/profile/updateProfilePicture.js');
 
+// Search
+const searchQueries = require('./modules/main-app-page/search/searchQueries.js');
+const sendRequest = require('./modules/main-app-page/search/sendRequest.js');
+const myRequests = require('./modules/main-app-page/search/myRequests.js');
+
 const app = express();
 
 app.set('trust proxy', 1);
@@ -196,6 +201,56 @@ app.get('/search', async (req, res) => {
                 console.log("Error occurred while saving session: ", err);
             }
         })
+    }
+
+})
+
+app.get('/search/api/searchqueries/:userId/:inputValue', async (req, res) => {
+    
+    try {
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.userId) {
+            const inputValue = req.params.inputValue.trim();
+            const userId = req.params.userId.trim();
+            const searchedUserProfiles = await searchQueries(inputValue, userId);
+            return res.json(searchedUserProfiles);
+        }
+
+    } catch (err) {
+        console.log("Interval Server Error: ", err);
+    }
+
+})
+
+app.get('/search/api/requestToContact/:userId/:accountToRequest/:typeOfRequest', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.userId) {
+            const userId = req.params.userId.trim();
+            const accountToRequest = req.params.accountToRequest;
+            const typeOfRequest = req.params.typeOfRequest.trim();
+            await sendRequest(userId, accountToRequest, typeOfRequest);
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+    }
+
+})
+
+app.get('/search/api/myRequests/:userId', async(req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn) {
+            const userId = req.session.userId;
+            const myRequestsData = await myRequests(userId);
+            return res.json(myRequestsData);
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
     }
 
 })
