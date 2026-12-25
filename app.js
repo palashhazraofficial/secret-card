@@ -28,6 +28,7 @@ const myRequests = require('./modules/main-app-page/search/myRequests.js');
 
 // Notifications
 const myNotifications = require('./modules/main-app-page/notifications/myNotifications.js');
+const sendRequestConfermation = require('./modules/main-app-page/notifications/sendRequestConfermation.js');
 
 const app = express();
 
@@ -316,7 +317,10 @@ app.get('/notifications/api/requestToContact/:userId/:accountToRequest/:typeOfRe
     try {
 
         if (req.session.isLoggedIn && req.session.userId === req.params.userId) {
-            
+            const userId = req.session.userId.trim();
+            const accountToRequest = req.params.accountToRequest.trim();
+            const typeOfRequest = req.params.typeOfRequest.trim();
+            await sendRequestConfermation(userId, accountToRequest, typeOfRequest);
         }
 
     } catch (err) {
