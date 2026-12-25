@@ -59,8 +59,8 @@ searchbox.addEventListener("input", async (event) => {
             ProfileContainer.innerHTML = "";                   
             searchedUserProfiles.forEach((user) => {
 
-                const isPendingRequest = myRequestsData.find(requests => requests.receiver === user.userId && requests.requestStatus === "Pending");
-                if (isPendingRequest) {
+                const isRequested = myRequestsData.find(requests => requests.receiver === user.userId && requests.requestStatus === "Requested");
+                if (isRequested) {
 
                     ProfileContainer.innerHTML += `
                         <div class="Profiles">

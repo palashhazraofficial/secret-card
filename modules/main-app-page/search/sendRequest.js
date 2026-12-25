@@ -12,12 +12,20 @@ async function sendRequest(userId, accountToRequest, typeOfRequest) {
             const senderUserId = senderData.userId;
             const senderProfilePicture = senderData.PP_SecureURL;
 
+            await notifications.findOneAndDelete(
+                {
+                    senderUserId,
+                    receiverUserId: accountToRequest,
+                    requestStatus: "Requested"
+                }
+            )
+
             const newNotification = new notifications({
                 senderName,
                 senderUserId,
                 senderProfilePicture,
                 receiverUserId: accountToRequest,
-                requestStatus: "Pending"
+                requestStatus: "Requested"
             })
 
             await newNotification.save();
@@ -30,7 +38,7 @@ async function sendRequest(userId, accountToRequest, typeOfRequest) {
                 {
                     senderUserId: userId,
                     receiverUserId: accountToRequest,
-                    requestStatus: "Pending"
+                    requestStatus: "Requested"
                 }
             )
 
