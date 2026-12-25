@@ -31,16 +31,42 @@
                     <div class="NotificationContainer">
 
                         <% myNotificationsData.forEach(user => { %>
-                            <div class="Notifications">
-                                <div class="ProfilePictureContainer">
-                                    <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
+
+                            <% if (user.requestStatus === 'Requested') { %>
+
+                                <div class="Notifications">
+                                    <div class="ProfilePictureContainer">
+                                        <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
+                                    </div>
+
+                                    <div class="ProfileData">
+                                        <div class="ProfileName"><%= user.senderName %></div>
+                                        <div class="ProfileId"><%= user.senderUserId %></div>
+                                        <div class="AcceptAndRejectBtnContainer">
+                                            <button class="AcceptBtn"><i class="fa-solid fa-check"></i></button>
+                                            <button class="RejectBtn"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="ProfileData">
-                                    <div class="ProfileName"><%= user.senderName %></div>
-                                    <div class="ProfileId"><%= user.senderUserId %></div>
+                            <% } else if (user.requestStatus === 'Accepted') { %>
+
+                                <div class="Notifications">
+                                    <div class="ProfilePictureContainer">
+                                        <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
+                                    </div>
+
+                                    <div class="ProfileData">
+                                        <div class="ProfileName"><%= user.senderName %></div>
+                                        <div class="ProfileId"><%= user.senderUserId %></div>
+                                        <div class="AcceptAndRejectBtnContainer" style="color: #093D90;">
+                                            Your request is accepted!
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
+
+                            <% } %>
+
                         <% }) %>
 
                     </div>
@@ -57,10 +83,65 @@
             data-error="<%= error_msg || '' %>">
         </div>
 
+        <div id="userIdBox" style="display: none !important;"><%= userdata.userId %></div>
+
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.min.js" integrity="sha512-wQWO9n3OD4sHti55Bq8onICVMIXPWCsC9Zu6bW9Me74x7hZxlh/4Gcj0XjtxXR55gttWQ44Koq8yMQ2/TqNstg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="/js/sweetalert-notifications/sweetalert-notifications.js"></script>
     <script src="/js/loader/loader.js"></script>
+
+    <script>
+
+        const NotificationContainer = document.querySelector('.NotificationContainer'); 
+        const AcceptAndRejectBtnContainer = document.querySelector('.AcceptAndRejectBtnContainer');
+        const userIdBox = document.getElementById('userIdBox');
+
+        NotificationContainer.addEventListener("click", async (event) => {
+
+            const AcceptBtn = event.target.closest('.AcceptBtn');
+            const RejectBtn = event.target.closest('.RejectBtn');
+
+            if (!AcceptBtn && !RejectBtn) return;
+
+            const clickedBtn = AcceptBtn || RejectBtn;
+
+            const profileData = clickedBtn.closest('.ProfileData');
+            const ProfileId = profileData.querySelector('.ProfileId').textContent.trim();
+            const userId = userIdBox.innerHTML.trim();
+
+            if (clickedBtn == AcceptBtn) {
+
+                AcceptAndRejectBtnContainer.innerHTML = "Request Accepted!";
+                AcceptAndRejectBtnContainer.style.color = "#093D90";
+
+                const url = (`/notifications/api/requestToContact/${encodeURIComponent(userId.trim())}/${encodeURIComponent(ProfileId.trim())}/accepted`);
+
+                try {
+                    await fetch(url);
+                } catch(err) {
+                    console.log("Error: ", err);
+                }
+
+            } else if (clickedBtn == RejectBtn) {
+
+                AcceptAndRejectBtnContainer.innerHTML = "Request Rejected!"
+                AcceptAndRejectBtnContainer.style.color = "red";
+
+                const url = (`/notifications/api/requestToContact/${encodeURIComponent(userId.trim())}/${encodeURIComponent(ProfileId.trim())}/rejected`);
+
+                try {
+                    await fetch(url);
+                } catch(err) {
+                    console.log("Error: ", err);
+                }
+
+            }
+
+        });
+
+
+    </script>
+
 </body>
 </html>

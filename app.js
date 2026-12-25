@@ -311,6 +311,20 @@ app.get('/notifications', async (req, res) => {
 
 })
 
+app.get('/notifications/api/requestToContact/:userId/:accountToRequest/:typeOfRequest', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.userId) {
+            
+        }
+
+    } catch (err) {
+        console.log("Internal Error Occurred: ", err);
+    }
+
+})
+
 // ---------------------------------- Cards --------------------------------------------------
 
 app.get('/cards', async (req, res) => {
