@@ -27,7 +27,7 @@ const sendRequest = require('./modules/main-app-page/search/sendRequest.js');
 const myRequests = require('./modules/main-app-page/search/myRequests.js');
 
 // Notifications
-const myNotifications = require('./modules/main-app-page/notifications/myNotifications.js');
+const {myRequestNotifications,  myRequestConfermationNotifications} = require('./modules/main-app-page/notifications/myNotifications.js');
 const sendRequestConfermation = require('./modules/main-app-page/notifications/sendRequestConfermation.js');
 
 const app = express();
@@ -294,8 +294,9 @@ app.get('/notifications', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            const myNotificationsData = await myNotifications(userId);
-            return res.render('main-app-page/notifications', {userdata, myNotificationsData, activePage: "Notifications"});
+            const myRequestNotificationsData = await myRequestNotifications(userId);
+            const myRequestConfermationNotificationsData = await myRequestConfermationNotifications(userId);
+            return res.render('main-app-page/notifications', {userdata, myRequestNotificationsData, myRequestConfermationNotificationsData, activePage: "Notifications"});
         } else {
             return res.redirect('/');
         }

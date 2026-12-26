@@ -4,7 +4,7 @@ async function myRequests(userId) {
     
     try {
 
-        const myRequestsData = await notifications.find({sender: userId});
+        const myRequestsData = await notifications.find({senderUserId: userId});
         return myRequestsData;
         
     } catch (err) {

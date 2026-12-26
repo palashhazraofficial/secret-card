@@ -30,10 +30,9 @@
 
                     <div class="NotificationContainer">
 
-                        <% myNotificationsData.forEach(user => { %>
+                        <% if (myRequestNotificationsData.length !== 0) { %>
 
-                            <% if (user.requestStatus === 'Requested') { %>
-
+                            <% myRequestNotificationsData.forEach(user => { %>
                                 <div class="Notifications">
                                     <div class="ProfilePictureContainer">
                                         <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
@@ -48,9 +47,13 @@
                                         </div>
                                     </div>
                                 </div>
+                            <% }) %>
 
-                            <% } else if (user.requestStatus === 'Accepted') { %>
+                        <% } %>
 
+                        <% if (myRequestConfermationNotificationsData.length !== 0) { %>
+
+                            <% myRequestConfermationNotificationsData.forEach(user => { %>
                                 <div class="Notifications">
                                     <div class="ProfilePictureContainer">
                                         <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
@@ -64,10 +67,9 @@
                                         </div>
                                     </div>
                                 </div>
+                            <% }) %>
 
-                            <% } %>
-
-                        <% }) %>
+                        <% } %>
 
                     </div>
 

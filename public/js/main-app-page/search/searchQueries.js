@@ -10,7 +10,7 @@ async function myRequests(userId) {
 
         const response = await fetch(url);
         const myRequestsData = await response.json();
-        return myRequestsData
+        return myRequestsData;
 
     } catch (err) {
         console.log("Error Occurred: ", err);
@@ -59,7 +59,8 @@ searchbox.addEventListener("input", async (event) => {
             ProfileContainer.innerHTML = "";                   
             searchedUserProfiles.forEach((user) => {
 
-                const isRequested = myRequestsData.find(requests => requests.receiver === user.userId && requests.requestStatus === "Requested");
+                const isRequested = myRequestsData.some((requests) => requests.senderUserId === userId && requests.receiverUserId === user.userId && requests.requestStatus === "Requested");
+
                 if (isRequested) {
 
                     ProfileContainer.innerHTML += `
