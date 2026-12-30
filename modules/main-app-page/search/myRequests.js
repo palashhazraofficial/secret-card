@@ -4,8 +4,18 @@ async function myRequests(userId) {
     
     try {
 
-        const myRequestsData = await notifications.find({senderUserId: userId});
-        return myRequestsData;
+        const arrayData1 = await notifications.find({senderUserId: userId});
+        const arrayData2 = await notifications.find({receiverUserId: userId});
+        
+        let myRequestsData = [];
+        arrayData1.forEach((data) => {
+            myRequestsData.push(data);
+        })
+        arrayData2.forEach((data) => {
+            myRequestsData.push(data);
+        })
+
+        return myRequestsData
         
     } catch (err) {
         throw err;

@@ -101,6 +101,19 @@
     color: red;
 }
 
+.ConfermationBtn {
+    height: fit-content;
+    width: fit-content;
+    font-size: 14px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    margin: 5px;
+    padding: 5px;
+    background-color: #093D90;
+    color: white;
+}
+
 @media (max-width: 400px) {
 
     .Notifications {

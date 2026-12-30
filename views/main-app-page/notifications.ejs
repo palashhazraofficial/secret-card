@@ -56,14 +56,15 @@
                             <% myRequestConfermationNotificationsData.forEach(user => { %>
                                 <div class="Notifications">
                                     <div class="ProfilePictureContainer">
-                                        <img src="<%= user.senderProfilePicture %>" alt="profilePicture" class="ProfilePicture">
+                                        <img src="<%= user.receiverProfilePicture %>" alt="profilePicture" class="ProfilePicture">
                                     </div>
 
                                     <div class="ProfileData">
-                                        <div class="ProfileName"><%= user.senderName %></div>
-                                        <div class="ProfileId"><%= user.senderUserId %></div>
+                                        <div class="ProfileName"><%= user.receiverName %></div>
+                                        <div class="ProfileId"><%= user.receiverUserId %></div>
                                         <div class="AcceptAndRejectBtnContainer" style="color: #093D90;">
                                             Your request is accepted!
+                                            <button class="ConfermationBtn"><i class="fa-solid fa-check"></i></button>
                                         </div>
                                     </div>
                                 </div>
@@ -103,10 +104,11 @@
 
             const AcceptBtn = event.target.closest('.AcceptBtn');
             const RejectBtn = event.target.closest('.RejectBtn');
+            const ConfermationBtn = event.target.closest('.ConfermationBtn');
 
-            if (!AcceptBtn && !RejectBtn) return;
+            if (!AcceptBtn && !RejectBtn && !ConfermationBtn) return;
 
-            const clickedBtn = AcceptBtn || RejectBtn;
+            const clickedBtn = AcceptBtn || RejectBtn || ConfermationBtn;
 
             const profileData = clickedBtn.closest('.ProfileData');
             const ProfileId = profileData.querySelector('.ProfileId').textContent.trim();
@@ -131,6 +133,18 @@
                 AcceptAndRejectBtnContainer.style.color = "red";
 
                 const url = (`/notifications/api/requestToContact/${encodeURIComponent(userId.trim())}/${encodeURIComponent(ProfileId.trim())}/rejected`);
+
+                try {
+                    await fetch(url);
+                } catch(err) {
+                    console.log("Error: ", err);
+                }
+
+            } else if (clickedBtn == ConfermationBtn) {
+
+                AcceptAndRejectBtnContainer.innerHTML = "Your request is accepted!";
+
+                const url = (`/notifications/api/requestToContact/${encodeURIComponent(userId.trim())}/${encodeURIComponent(ProfileId.trim())}/confermContact`);
 
                 try {
                     await fetch(url);

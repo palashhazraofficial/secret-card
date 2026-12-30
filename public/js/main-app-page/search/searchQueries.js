@@ -59,9 +59,10 @@ searchbox.addEventListener("input", async (event) => {
             ProfileContainer.innerHTML = "";                   
             searchedUserProfiles.forEach((user) => {
 
-                const isRequested = myRequestsData.some((requests) => requests.senderUserId === userId && requests.receiverUserId === user.userId && requests.requestStatus === "Requested");
+                const isRequesting = myRequestsData.some((requests) => requests.senderUserId === userId && requests.receiverUserId === user.userId && requests.requestStatus === "Requested");
+                const isRequested = myRequestsData.some((requests) =>  requests.senderUserId === user.userId && requests.receiverUserId === userId && requests.requestStatus === "Requested");
 
-                if (isRequested) {
+                if (isRequesting) {
 
                     ProfileContainer.innerHTML += `
                         <div class="Profiles">
@@ -73,6 +74,22 @@ searchbox.addEventListener("input", async (event) => {
                                 <div class="ProfileName">${user.userName}</div>
                                 <div class="ProfileId">${user.userId}</div>
                                 <button class="requestToContactBtn" style="color: black; background-color: grey">Requested</button>
+                            </div>
+                        </div>
+                    `
+
+                }  else if (isRequested) {
+
+                    ProfileContainer.innerHTML += `
+                        <div class="Profiles">
+                            <div class="ProfilePictureContainer">
+                                <img src="${user.PP_SecureURL}" alt="profilePicture" class="ProfilePicture">
+                            </div>
+
+                            <div class="ProfileData">
+                                <div class="ProfileName">${user.userName}</div>
+                                <div class="ProfileId">${user.userId}</div>
+                                <div style="color: #093D90; text-align: center;">Already send you a request — Check notifications!</div>
                             </div>
                         </div>
                     `

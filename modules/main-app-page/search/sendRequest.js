@@ -12,6 +12,10 @@ async function sendRequest(userId, accountToRequest, typeOfRequest) {
             const senderUserId = senderData.userId;
             const senderProfilePicture = senderData.PP_SecureURL;
 
+            const receiverData = await userprofiles.findOne({userId: accountToRequest});
+            const receiverName = receiverData.userId;
+            const receiverProfilePicture = receiverData.PP_SecureURL;
+
             await notifications.findOneAndDelete(
                 {
                     senderUserId,
@@ -24,7 +28,9 @@ async function sendRequest(userId, accountToRequest, typeOfRequest) {
                 senderName,
                 senderUserId,
                 senderProfilePicture,
+                receiverName,
                 receiverUserId: accountToRequest,
+                receiverProfilePicture,
                 requestStatus: "Requested"
             })
 
