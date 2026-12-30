@@ -15,7 +15,7 @@
     align-items: center;
     flex-direction: row;
     justify-content: space-evenly;
-    z-index: 1000;
+    z-index: 900;
 }
 
 .inputbox {
