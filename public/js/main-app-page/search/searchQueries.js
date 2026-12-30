@@ -61,6 +61,21 @@ searchbox.addEventListener("input", async (event) => {
 
                 const isRequesting = myRequestsData.some((requests) => requests.senderUserId === userId && requests.receiverUserId === user.userId && requests.requestStatus === "Requested");
                 const isRequested = myRequestsData.some((requests) =>  requests.senderUserId === user.userId && requests.receiverUserId === userId && requests.requestStatus === "Requested");
+                const isAContact = myRequestsData.some((requests) => {
+
+                    if (requests.member1UserId === user.userId && requests.member2UserId === userId) {
+                        console.log("Case One");
+                        return requests.member1UserId === user.userId && requests.member2UserId === userId
+                    }
+
+                    if (requests.member1UserId === userId && requests.member2UserId === user.userId) {
+                        console.log("Case Two")
+                        return requests.member1UserId === userId && requests.member2UserId === user.userId
+                    } 
+
+                })
+
+                console.log("isAContact: ", isAContact);
 
                 if (isRequesting) {
 
@@ -90,6 +105,21 @@ searchbox.addEventListener("input", async (event) => {
                                 <div class="ProfileName">${user.userName}</div>
                                 <div class="ProfileId">${user.userId}</div>
                                 <div style="color: #093D90; text-align: center;">Already send you a request — Check notifications!</div>
+                            </div>
+                        </div>
+                    `
+                } else if (isAContact) {
+
+                    ProfileContainer.innerHTML += `
+                        <div class="Profiles">
+                            <div class="ProfilePictureContainer">
+                                <img src="${user.PP_SecureURL}" alt="profilePicture" class="ProfilePicture">
+                            </div>
+
+                            <div class="ProfileData">
+                                <div class="ProfileName">${user.userName}</div>
+                                <div class="ProfileId">${user.userId}</div>
+                                <div style="color: #093D90; text-align: center;">Already a contact</div>
                             </div>
                         </div>
                     `
