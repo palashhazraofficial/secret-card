@@ -10,7 +10,8 @@ async function saveContact(userName1, userName2, userId1, userId2, userId1Pictur
             member1ProfilePicture: userId1Picture,
             member2Name: userName2,
             member2UserId: userId2,
-            member2ProfilePicture: userId2Picture
+            member2ProfilePicture: userId2Picture,
+            NoOfSendCards: 0
         })
         await newContact.save();
 

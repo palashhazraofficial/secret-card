@@ -30,6 +30,9 @@ const myRequests = require('./modules/main-app-page/search/myRequests.js');
 const {myRequestNotifications,  myRequestConfermationNotifications} = require('./modules/main-app-page/notifications/myNotifications.js');
 const sendRequestConfermation = require('./modules/main-app-page/notifications/sendRequestConfermation.js');
 
+// Contacts
+const showContacts = require('./modules/main-app-page/contacts/showContacts.js');
+
 const app = express();
 
 app.set('trust proxy', 1);
@@ -268,7 +271,8 @@ app.get('/contacts', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            return res.render('main-app-page/contacts', {userdata, activePage: "Contacts"});
+            const myContacts = await showContacts(userId);
+            return res.render('main-app-page/contacts', {userdata, myContacts, activePage: "Contacts"});
         } else {
             return res.redirect('/');
         }

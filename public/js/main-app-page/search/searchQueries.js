@@ -104,7 +104,7 @@ searchbox.addEventListener("input", async (event) => {
                             <div class="ProfileData">
                                 <div class="ProfileName">${user.userName}</div>
                                 <div class="ProfileId">${user.userId}</div>
-                                <div style="color: #093D90; text-align: center;">Already send you a request — Check notifications!</div>
+                                <div style="color: #093D90; text-align: center; font-size: 12px;">Already send you a request — Check notifications!</div>
                             </div>
                         </div>
                     `
@@ -119,7 +119,7 @@ searchbox.addEventListener("input", async (event) => {
                             <div class="ProfileData">
                                 <div class="ProfileName">${user.userName}</div>
                                 <div class="ProfileId">${user.userId}</div>
-                                <div style="color: #093D90; text-align: center;">Already a contact</div>
+                                <div style="color: #093D90; text-align: center; font-size: 12px;">Already a contact</div>
                             </div>
                         </div>
                     `
