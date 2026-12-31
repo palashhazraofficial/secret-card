@@ -17,6 +17,7 @@ const save_userdetails_to_create_account = require('./modules/create-account/sav
 
 // Main-app-page
 const fetchUserData = require('./modules/main-app-page/fetchUserData.js');
+const CheckIsaContact = require('./modules/main-app-page/CheckIsaContact.js');
 
 // Profile
 const updateProfilePicture = require('./modules/main-app-page/profile/updateProfilePicture.js');
@@ -271,10 +272,16 @@ app.get('/showProfilePicture/:myUserId/:receiverUserId', async (req, res) => {
 
     try {
 
-        if (req.session.isLoggedIn && req.session.userId === req.params.myUserId) {
+        const userId1 = req.params.myUserId;
+        const userId2 = req.params.receiverUserId;
+        const IsaContact = await CheckIsaContact(userId1, userId2);
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.myUserId && IsaContact) {
             const userId = req.params.receiverUserId;
             const ProfilePictureURL = await showProfilePicture(userId); 
             return res.render('main-app-page/showProfilePicture', {ProfilePictureURL});
+        } else {
+            return res.redirect('/contacts');
         }
 
     } catch (err) {
@@ -286,14 +293,35 @@ app.get('/showProfilePicture/:myUserId/:receiverUserId', async (req, res) => {
             }
         })
     }
+
 })
 
 // ---------------------------------- Send Card ------------------------------------------------
 
 app.get('/sendcard/:myUserId/:receiverUserId', async (req, res) => {
-    const userId = req.session.userId;
-    const userdata = await fetchUserData(userId);
-    return res.render('main-app-page/sendCard', {userdata, activePage: "SendCard"});
+
+    try {
+
+        const userId1 = req.params.myUserId;
+        const userId2 = req.params.receiverUserId;
+        const IsaContact = await CheckIsaContact(userId1, userId2);
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.myUserId && IsaContact) {
+            return res.render('main-app-page/sendCard');
+        } else {
+            return res.redirect('/contacts')
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+    
 })
 
 // ---------------------------------- Contacts --------------------------------------------------
