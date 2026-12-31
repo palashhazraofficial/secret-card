@@ -61,6 +61,11 @@
     align-items: center;
 }
 
+.ProfilePictureContainer a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .ProfilePicture {
     height: 90px;
     width: 90px;
@@ -84,6 +89,33 @@
 .ProfileId {
     font-size: 16px;
     color: rgba(255, 255, 255, 0.47);
+}
+
+.SendCardAndRemoveContactContainer {
+    height: fit-content;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+.SendCardBtn, .RemoveContactBtn {
+    color: white;
+    background-color: black;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.RemoveContactBtn {
+    color: red;
+}
+
+.SendCardBtn a {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
 }
 
 @media (max-width: 400px) {

@@ -1,0 +1,47 @@
+.page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ProfilePictureContainer {
+    height: fit-content;
+    width: 40%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.backBtn {
+    width: 100%;
+    margin: 5px;
+    padding: 5px;
+    color: white;
+    font-size: 20px;
+}
+
+.UserProfilePicture {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+}
+
+.ProfilePicture {
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+}
+
+@media (max-width: 400px) {
+
+    .ProfilePictureContainer {
+        height: fit-content;
+        width: 90%;
+    }
+
+    .UserProfilePicture {
+        height: 300px;
+        width: 300px;
+    }
+
+}

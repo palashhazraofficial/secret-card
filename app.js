@@ -33,6 +33,9 @@ const sendRequestConfermation = require('./modules/main-app-page/notifications/s
 // Contacts
 const showContacts = require('./modules/main-app-page/contacts/showContacts.js');
 
+// Show Profile Picture
+const showProfilePicture = require('./modules/main-app-page/showProfilePicture.js');
+
 const app = express();
 
 app.set('trust proxy', 1);
@@ -260,6 +263,37 @@ app.get('/search/api/myRequests/:userId', async(req, res) => {
         console.log("Internal Server Error: ", err);
     }
 
+})
+
+// --------------------------------- Show Profile Picture -------------------------------------
+
+app.get('/showProfilePicture/:myUserId/:receiverUserId', async (req, res) => {
+
+    try {
+
+        if (req.session.isLoggedIn && req.session.userId === req.params.myUserId) {
+            const userId = req.params.receiverUserId;
+            const ProfilePictureURL = await showProfilePicture(userId); 
+            return res.render('main-app-page/showProfilePicture', {ProfilePictureURL});
+        }
+
+    } catch (err) {
+        console.log("Internal Server Error: ", err);
+        req.flash('error_msg', "Internal server error");
+        req.session.save((err) => {
+            if (err) {
+                console.log("Error occurred while saving session: ", err);
+            }
+        })
+    }
+})
+
+// ---------------------------------- Send Card ------------------------------------------------
+
+app.get('/sendcard/:myUserId/:receiverUserId', async (req, res) => {
+    const userId = req.session.userId;
+    const userdata = await fetchUserData(userId);
+    return res.render('main-app-page/sendCard', {userdata, activePage: "SendCard"});
 })
 
 // ---------------------------------- Contacts --------------------------------------------------

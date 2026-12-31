@@ -35,12 +35,16 @@
                 <% myContacts.forEach((contacts) => { %>
                     <div class="Contacts">
                         <div class="ProfilePictureContainer">
-                            <img src="<%= contacts.contactProfilePicture %>" alt="profilePicture" class="ProfilePicture">
+                            <a href="/showProfilePicture/<%= userdata.userId %>/<%= contacts.contactUserId %>"><img src="<%= contacts.contactProfilePicture %>" alt="profilePicture" class="ProfilePicture"></a>
                         </div>
 
                         <div class="ProfileData">
                             <div class="ProfileName"><%= contacts.contactName %></div>
                             <div class="ProfileId"><%= contacts.contactUserId %></div>
+                            <div class="SendCardAndRemoveContactContainer">
+                                <button class="SendCardBtn"><a href="/sendcard/<%= userdata.userId %>/<%= contacts.contactUserId %>"><i class="fa-solid fa-paper-plane"></i></a></button>
+                                <button class="RemoveContactBtn"><i class="fa-solid fa-user-xmark"></i></button>
+                            </div>
                         </div>
                     </div>
                 <% }) %>
