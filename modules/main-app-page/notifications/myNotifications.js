@@ -26,4 +26,24 @@ async function myRequestConfermationNotifications(userId) {
 
 }
 
-module.exports = {myRequestNotifications,  myRequestConfermationNotifications};
+async function isThereAnyNotifications(userId) {
+
+    try {
+
+        const posibility1 = await notifications.find({senderUserId: userId});
+        const posibility2 = await notifications.find({receiverUserId: userId});
+
+        if (posibility1.length !== 0 || posibility2.length !== 0) {
+            const NoOfNotifications = (posibility1.length + posibility2.length);
+            return {isThereAnyNotificationsForMe: true, NoOfNotifications};
+        } else {
+            return {isThereAnyNotificationsForMe: false, NoOfNotifications: 0};
+        }
+
+    } catch (err) {
+        throw err;
+    }
+
+}
+
+module.exports = {myRequestNotifications,  myRequestConfermationNotifications, isThereAnyNotifications};

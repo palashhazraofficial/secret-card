@@ -1,6 +1,50 @@
 <div class="header">
     <div id="app-name">Secret Card</div>
     <div id="phone-notifications">
-        <a href="/notifications"><i class="fa-regular fa-circle-user"></i></a>
+        <a href="/notifications">
+            <% if (isThereAnyNotificationsForMe) { %>
+                <i 
+                    class="fa-solid fa-bell"
+                    style="
+                        background: linear-gradient(
+                            90deg,
+                            #093D90,
+                            #0C51C0,
+                            #0F65F0,
+                            #DE71B5,
+                            #BF479A,
+                            #A82781
+                        ); 
+                        -webkit-background-clip: text; 
+                        background-clip: text; 
+                        color: transparent; 
+                        position: relative; 
+                    "
+                ></i>
+                <div
+                    style="
+                        font-size: 14px;
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        margin: 15px;
+                        background: linear-gradient(
+                            90deg,
+                            #093D90,
+                            #0C51C0,
+                            #0F65F0,
+                            #DE71B5,
+                            #BF479A,
+                            #A82781
+                        ); 
+                        -webkit-background-clip: text; 
+                        background-clip: text; 
+                        color: transparent; 
+                    "><%= NoOfNotifications %>
+                </div>
+            <% } else { %>
+                <i class="fa-solid fa-bell"></i>
+            <% } %>
+        </a>
     </div>
 </div>

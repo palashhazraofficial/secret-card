@@ -28,7 +28,7 @@ const sendRequest = require('./modules/main-app-page/search/sendRequest.js');
 const myRequests = require('./modules/main-app-page/search/myRequests.js');
 
 // Notifications
-const {myRequestNotifications,  myRequestConfermationNotifications} = require('./modules/main-app-page/notifications/myNotifications.js');
+const {myRequestNotifications,  myRequestConfermationNotifications, isThereAnyNotifications} = require('./modules/main-app-page/notifications/myNotifications.js');
 const sendRequestConfermation = require('./modules/main-app-page/notifications/sendRequestConfermation.js');
 
 // Contacts
@@ -102,7 +102,8 @@ app.get('/profile', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            return res.render('main-app-page/profile/profile', {userdata, activePage: "Profile"});
+            const {isThereAnyNotificationsForMe, NoOfNotifications} = await isThereAnyNotifications(userId);
+            return res.render('main-app-page/profile/profile', {userdata, isThereAnyNotificationsForMe, NoOfNotifications, activePage: "Profile"});
         } else {
             return res.redirect('/');
         }
@@ -199,7 +200,8 @@ app.get('/search', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            return res.render('main-app-page/search', {userdata, activePage: "Search"});
+            const {isThereAnyNotificationsForMe, NoOfNotifications} = await isThereAnyNotifications(userId);
+            return res.render('main-app-page/search', {userdata, isThereAnyNotificationsForMe, NoOfNotifications, activePage: "Search"});
         } else {
             return res.redirect('/');
         }
@@ -334,7 +336,8 @@ app.get('/contacts', async (req, res) => {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
             const myContacts = await showContacts(userId);
-            return res.render('main-app-page/contacts', {userdata, myContacts, activePage: "Contacts"});
+            const {isThereAnyNotificationsForMe, NoOfNotifications} = await isThereAnyNotifications(userId);
+            return res.render('main-app-page/contacts', {userdata, myContacts, isThereAnyNotificationsForMe, NoOfNotifications, activePage: "Contacts"});
         } else {
             return res.redirect('/');
         }
@@ -362,7 +365,8 @@ app.get('/notifications', async (req, res) => {
             const userdata = await fetchUserData(userId);
             const myRequestNotificationsData = await myRequestNotifications(userId);
             const myRequestConfermationNotificationsData = await myRequestConfermationNotifications(userId);
-            return res.render('main-app-page/notifications', {userdata, myRequestNotificationsData, myRequestConfermationNotificationsData, activePage: "Notifications"});
+            const {isThereAnyNotificationsForMe, NoOfNotifications} = await isThereAnyNotifications(userId);
+            return res.render('main-app-page/notifications', {userdata, myRequestNotificationsData, isThereAnyNotificationsForMe, NoOfNotifications, myRequestConfermationNotificationsData, activePage: "Notifications"});
         } else {
             return res.redirect('/');
         }
@@ -405,7 +409,8 @@ app.get('/cards', async (req, res) => {
         if (req.session.isLoggedIn) {
             const userId = req.session.userId;
             const userdata = await fetchUserData(userId);
-            return res.render('main-app-page/cards', {userdata, activePage: "Cards"});
+            const {isThereAnyNotificationsForMe, NoOfNotifications} = await isThereAnyNotifications(userId);
+            return res.render('main-app-page/cards', {userdata, isThereAnyNotificationsForMe, NoOfNotifications, activePage: "Cards"});
         } else {
             return res.redirect('/');
         }

@@ -19,7 +19,37 @@
                 style="<%= activePage === 'Notifications' ? 'background-color: rgba(255, 255, 255, 0.1);' : '' %>"
             <% } %>
         >
-            <div class="desk-icons"><i class="fa-regular fa-circle-user"></i></div>
+        <% if (isThereAnyNotificationsForMe) { %>
+            <div 
+                class="desk-icons" 
+                style="
+                    background: linear-gradient(
+                        90deg,
+                        #093D90,
+                        #0C51C0,
+                        #0F65F0,
+                        #DE71B5,
+                        #BF479A,
+                        #A82781
+                    ); 
+                    -webkit-background-clip: text; 
+                    background-clip: text; 
+                    color: transparent; 
+                    position: relative; 
+                "><i class="fa-solid fa-bell"></i>
+                <div
+                style="
+                    font-size: 13px;
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    margin: 5px;
+                "><%= NoOfNotifications %>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="desk-icons"><i class="fa-solid fa-bell"></i></div>
+        <% } %> 
             <div class="names">Notifications</div>
         </div>
     </a>
